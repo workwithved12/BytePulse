@@ -1,11 +1,13 @@
 """Idempotent seed script for reliable public BytePulse sources."""
 
 import asyncio
-from sqlalchemy import select
+import sys
+from sqlalchemy import func, select
 
 from app.core.database import AsyncSessionLocal
 from app.models.source import Source
 from app.services.ingestion.pipeline import run_source_ingestion
+from app.workers.tasks import _sync_github, _sync_huggingface
 
 DEFAULT_SOURCES = [
     {
@@ -67,8 +69,14 @@ DEFAULT_SOURCES = [
 ]
 
 
-async def seed_and_ingest() -> None:
+async def seed_and_ingest(if_empty: bool = False) -> None:
     async with AsyncSessionLocal() as db:
+        if if_empty:
+            count = (await db.execute(select(func.count(Source.id)))).scalar_one()
+            if count > 0:
+                print(f"SKIP: database already has {count} sources.")
+                return
+
         for item in DEFAULT_SOURCES:
             existing = (
                 await db.execute(select(Source).where(Source.url == item["url"]))
@@ -90,7 +98,11 @@ async def seed_and_ingest() -> None:
                 print(f"FAIL: {source.name} -> {run.error_message}")
         print(f"SUMMARY: total_sources={len(sources)}, succeeded={succeeded}, failed={failed}")
 
+    await _sync_github()
+    await _sync_huggingface()
+    print("SYNC: GitHub trending and Hugging Face models synced.")
+
 
 if __name__ == "__main__":
-    asyncio.run(seed_and_ingest())
+    asyncio.run(seed_and_ingest(if_empty="--if-empty" in sys.argv))
 
