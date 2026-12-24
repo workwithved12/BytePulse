@@ -20,7 +20,7 @@ interface ArticleDetail {
 export default function ArticleDetailPage() {
   const params = useParams<{ slug: string }>();
 
-  const { data: article, isLoading, isError } = useQuery({
+  const { data: article, isLoading, isError, error } = useQuery({
     queryKey: ["article", params.slug],
     queryFn: () => apiFetch<ArticleDetail>(`/articles/${params.slug}`),
   });
@@ -41,7 +41,14 @@ export default function ArticleDetailPage() {
   if (isLoading) {
     return <div className="h-64 animate-pulse rounded-xl bg-slate-200 dark:bg-bp-card" />;
   }
-  if (isError || !article) {
+  if (isError) {
+    return (
+      <p className="text-sm text-red-400">
+        {error instanceof Error ? error.message : "Unable to load article. Ensure the backend API is running."}
+      </p>
+    );
+  }
+  if (!article) {
     return <p className="text-sm text-red-400">Article not found.</p>;
   }
 
