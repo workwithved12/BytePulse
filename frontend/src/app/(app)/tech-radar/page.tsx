@@ -12,7 +12,7 @@ interface Repo {
 }
 
 export default function TechRadarPage() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["tech-radar-repos"],
     queryFn: () => apiFetch<{ items: Repo[] }>("/github/trending?page_size=12"),
   });
@@ -28,6 +28,10 @@ export default function TechRadarPage() {
 
       {isLoading ? (
         <div className="h-48 animate-pulse rounded-xl bg-slate-200 dark:bg-bp-card" />
+      ) : isError ? (
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-center text-sm text-red-500">
+          {error instanceof Error ? error.message : "Unable to load Tech Radar data. Ensure the backend API is running."}
+        </div>
       ) : !data?.items?.length ? (
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-bp-muted dark:border-bp-border">
           No trend signals collected yet.
