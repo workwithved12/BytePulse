@@ -25,12 +25,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+allowed_origins = list(
+    dict.fromkeys([*settings.cors_origins_list, "https://bytepulse-alpha.vercel.app"])
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 app.include_router(api_router)
