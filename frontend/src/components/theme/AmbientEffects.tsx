@@ -68,17 +68,18 @@ export function AmbientEffects() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Subtle ambient gradient orbs */}
-      <div className="bp-ambient-orb absolute -left-32 -top-32 h-96 w-96 rounded-full bg-bp-blue/10 blur-3xl" />
-      <div
-        className="bp-ambient-orb absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-bp-violet/10 blur-3xl"
-        style={{ animationDelay: "-9s" }}
-      />
+    <>
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
+        {/* Subtle ambient gradient orbs */}
+        <div className="bp-ambient-orb absolute -left-32 -top-32 h-96 w-96 rounded-full bg-bp-blue/15 blur-3xl" />
+        <div
+          className="bp-ambient-orb absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-bp-violet/15 blur-3xl"
+          style={{ animationDelay: "-9s" }}
+        />
 
-      {/* Flowing background waves */}
-      <svg
-        className="bp-wave absolute bottom-0 left-0 h-56 w-[110%] opacity-25 dark:opacity-20"
+        {/* Flowing background waves */}
+        <svg
+          className="bp-wave absolute bottom-0 left-0 h-64 w-[110%] opacity-45 dark:opacity-35"
         viewBox="0 0 1440 320"
         preserveAspectRatio="none"
       >
@@ -99,7 +100,7 @@ export function AmbientEffects() {
       {PARTICLES.map((p, i) => (
         <span
           key={i}
-          className="bp-particle absolute rounded-full bg-bp-blue/40"
+          className="bp-particle absolute rounded-full bg-bp-blue/60"
           style={{
             left: p.left,
             top: p.top,
@@ -110,28 +111,29 @@ export function AmbientEffects() {
           }}
         />
       ))}
+      </div>
 
-      {/* Custom smooth-follow cursor (desktop fine-pointer only) */}
+      {/* Custom smooth-follow cursor (desktop fine-pointer only, above all content) */}
       {enableCursor && (
-        <>
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]">
           <div
             ref={ringRef}
             className={`fixed left-0 top-0 -ml-4 -mt-4 rounded-full border transition-[width,height,margin,border-color,opacity] duration-200 ${
               visible ? "opacity-100" : "opacity-0"
             } ${
               hovering
-                ? "h-10 w-10 -ml-5 -mt-5 border-bp-blue/70 bg-bp-blue/10"
-                : "h-8 w-8 border-bp-blue/40"
+                ? "h-10 w-10 -ml-5 -mt-5 border-bp-blue/80 bg-bp-blue/15"
+                : "h-8 w-8 border-bp-blue/50"
             }`}
           />
           <div
             ref={dotRef}
             className={`fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-bp-blue transition-opacity duration-150 ${
-              visible ? "opacity-90" : "opacity-0"
+              visible ? "opacity-95" : "opacity-0"
             }`}
           />
-        </>
+        </div>
       )}
-    </div>
+    </>
   );
 }
