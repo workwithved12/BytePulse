@@ -41,13 +41,65 @@ body {
 
 .bp-ambient-orb {
   animation: bp-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes bp-wave {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bp-wave {
+  animation: bp-wave 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes bp-particle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -28px, 0);
+    opacity: 0.65;
+  }
+}
+
+.bp-particle {
+  animation: bp-particle 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes bp-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bp-reveal {
+  animation: bp-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .bp-ambient-orb {
-    animation: none;
+  .bp-ambient-orb,
+  .bp-wave,
+  .bp-particle,
+  .bp-reveal {
+    animation: none !important;
   }
 }

@@ -60,6 +60,13 @@ DEFAULT_SOURCES = [
         "collection_interval_minutes": 60,
     },
     {
+        "name": "The Hacker News",
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "source_type": "rss",
+        "category": "cybersecurity",
+        "collection_interval_minutes": 360,
+    },
+    {
         "name": "arXiv CS.AI & CS.LG",
         "url": "http://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=15",
         "source_type": "arxiv",
