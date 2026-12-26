@@ -25,7 +25,7 @@ export function TopNav() {
   };
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6 dark:border-bp-border dark:bg-bp-secondary">
+    <header className="flex h-16 items-center justify-between border-b border-white/25 bg-white/55 px-6 backdrop-blur-[20px] dark:border-white/10 dark:bg-[#0c1220]/45">
       <form onSubmit={handleSearch} className="relative w-full max-w-md">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bp-muted" />
         <input
@@ -33,7 +33,7 @@ export function TopNav() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search AI models, releases, papers, repos..."
-          className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-4 text-sm outline-none focus:border-bp-blue dark:border-bp-border dark:bg-bp-bg"
+          className="w-full rounded-xl border border-white/25 bg-white/50 py-1.5 pl-9 pr-4 text-sm outline-none backdrop-blur-[20px] focus:border-bp-blue dark:border-white/15 dark:bg-[#0f172a]/45"
         />
       </form>
 

@@ -70,47 +70,105 @@ export function AmbientEffects() {
   return (
     <>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
-        {/* Subtle ambient gradient orbs */}
-        <div className="bp-ambient-orb absolute -left-32 -top-32 h-96 w-96 rounded-full bg-bp-blue/15 blur-3xl" />
+        {/* Ambient radial depth glows so glass cards refract rich color across the entire viewport */}
+        <div className="bp-ambient-orb absolute -left-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-blue-500/25 blur-[110px]" />
         <div
-          className="bp-ambient-orb absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-bp-violet/15 blur-3xl"
+          className="bp-ambient-orb absolute right-[10%] top-[18%] h-[26rem] w-[26rem] rounded-full bg-cyan-400/18 blur-[110px]"
+          style={{ animationDelay: "-6s" }}
+        />
+        <div
+          className="bp-ambient-orb absolute -bottom-32 -right-24 h-[32rem] w-[32rem] rounded-full bg-violet-500/25 blur-[120px]"
+          style={{ animationDelay: "-12s" }}
+        />
+        <div
+          className="bp-ambient-orb absolute bottom-[22%] left-[24%] h-[22rem] w-[22rem] rounded-full bg-indigo-500/20 blur-[100px]"
           style={{ animationDelay: "-9s" }}
         />
 
-        {/* Flowing background waves */}
-        <svg
-          className="bp-wave absolute bottom-0 left-0 h-64 w-[110%] opacity-45 dark:opacity-35"
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="bpWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0.25" />
-          </linearGradient>
-        </defs>
-        <path
-          fill="url(#bpWaveGrad)"
-          d="M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,229.3C840,235,960,213,1080,192C1200,171,1320,149,1380,138.7L1440,128L1440,320L0,320Z"
-        />
-      </svg>
+        {/* Layer 1: Back wave (Indigo -> Violet -> Blue) */}
+        <div className="bp-wave-layer-1 absolute bottom-0 left-0 h-[52vh] min-h-[280px] w-[200%] opacity-65 dark:opacity-55">
+          <svg
+            className="h-full w-full"
+            viewBox="0 0 2880 320"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="bpWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.45" />
+                <stop offset="25%" stopColor="#7c3aed" stopOpacity="0.38" />
+                <stop offset="50%" stopColor="#2563eb" stopOpacity="0.45" />
+                <stop offset="75%" stopColor="#7c3aed" stopOpacity="0.38" />
+                <stop offset="100%" stopColor="#4f46e5" stopOpacity="0.45" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#bpWaveGrad1)"
+              d="M0,160C180,90,360,230,540,160C720,90,900,230,1080,160C1260,90,1440,230,1440,160C1620,90,1800,230,1980,160C2160,90,2340,230,2520,160C2700,90,2880,230,2880,160L2880,320L0,320Z"
+            />
+          </svg>
+        </div>
 
-      {/* Soft floating particles */}
-      {PARTICLES.map((p, i) => (
-        <span
-          key={i}
-          className="bp-particle absolute rounded-full bg-bp-blue/60"
-          style={{
-            left: p.left,
-            top: p.top,
-            width: p.size,
-            height: p.size,
-            animationDelay: p.delay,
-            animationDuration: p.duration,
-          }}
-        />
-      ))}
+        {/* Layer 2: Mid wave (Blue -> Cyan -> Indigo) */}
+        <div className="bp-wave-layer-2 absolute bottom-0 left-0 h-[40vh] min-h-[220px] w-[200%] opacity-75 dark:opacity-65">
+          <svg
+            className="h-full w-full"
+            viewBox="0 0 2880 320"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="bpWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#2563eb" stopOpacity="0.42" />
+                <stop offset="25%" stopColor="#06b6d4" stopOpacity="0.36" />
+                <stop offset="50%" stopColor="#6366f1" stopOpacity="0.42" />
+                <stop offset="75%" stopColor="#06b6d4" stopOpacity="0.36" />
+                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.42" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#bpWaveGrad2)"
+              d="M0,192C240,128,480,256,720,192C960,128,1200,256,1440,192C1680,128,1920,256,2160,192C2400,128,2640,256,2880,192L2880,320L0,320Z"
+            />
+          </svg>
+        </div>
+
+        {/* Layer 3: Front glowing wave (Cyan -> Blue -> Violet) */}
+        <div className="bp-wave-layer-3 absolute bottom-0 left-0 h-[28vh] min-h-[160px] w-[200%] opacity-85 dark:opacity-75">
+          <svg
+            className="h-full w-full drop-shadow-[0_-10px_28px_rgba(34,211,238,0.22)]"
+            viewBox="0 0 2880 320"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="bpWaveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.45" />
+                <stop offset="25%" stopColor="#3b82f6" stopOpacity="0.48" />
+                <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.42" />
+                <stop offset="75%" stopColor="#3b82f6" stopOpacity="0.48" />
+                <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.45" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#bpWaveGrad3)"
+              d="M0,224C160,170,320,268,480,218C640,168,800,264,960,216C1120,168,1280,264,1440,224C1600,170,1760,268,1920,218C2080,168,2240,264,2400,216C2560,168,2720,264,2880,224L2880,320L0,320Z"
+            />
+          </svg>
+        </div>
+
+        {/* Soft floating particles */}
+        {PARTICLES.map((p, i) => (
+          <span
+            key={i}
+            className="bp-particle absolute rounded-full bg-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.5)]"
+            style={{
+              left: p.left,
+              top: p.top,
+              width: p.size,
+              height: p.size,
+              animationDelay: p.delay,
+              animationDuration: p.duration,
+            }}
+          />
+        ))}
       </div>
 
       {/* Custom smooth-follow cursor (desktop fine-pointer only, above all content) */}

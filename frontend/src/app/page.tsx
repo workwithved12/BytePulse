@@ -63,8 +63,8 @@ const FAQS = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-bp-bg dark:text-white">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-bp-border dark:bg-bp-bg/90">
+    <div className="min-h-screen bg-transparent text-slate-900 dark:text-white">
+      <header className="sticky top-0 z-40 border-b border-white/25 bg-white/55 backdrop-blur-[20px] dark:border-white/10 dark:bg-[#0c1220]/45">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/">
             <BytePulseLogo />

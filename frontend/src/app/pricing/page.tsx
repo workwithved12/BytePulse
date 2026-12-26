@@ -3,7 +3,7 @@ import { BytePulseLogo } from "@/components/brand/BytePulseLogo";
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 px-6 py-12 dark:bg-bp-bg">
+    <div className="min-h-screen bg-transparent px-6 py-12">
       <div className="mx-auto max-w-5xl">
         <Link href="/" className="mb-8 inline-block">
           <BytePulseLogo />

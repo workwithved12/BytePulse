@@ -41,7 +41,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-bp-bg">
+    <div className="flex min-h-screen items-center justify-center bg-transparent px-4">
       <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 dark:border-bp-border dark:bg-bp-card">
         <Link href="/" className="mb-6 inline-block">
           <BytePulseLogo />

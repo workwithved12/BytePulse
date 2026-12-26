@@ -39,8 +39,8 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white dark:border-bp-border dark:bg-bp-secondary lg:flex lg:flex-col">
-      <div className="flex h-16 items-center border-b border-slate-200 px-5 dark:border-bp-border">
+    <aside className="hidden w-64 shrink-0 border-r border-white/25 bg-white/55 backdrop-blur-[20px] dark:border-white/10 dark:bg-[#0c1220]/45 lg:flex lg:flex-col">
+      <div className="flex h-16 items-center border-b border-white/25 px-5 dark:border-white/10">
         <Link href="/dashboard">
           <BytePulseLogo />
         </Link>
