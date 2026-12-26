@@ -36,7 +36,7 @@ export function AmbientEffects() {
 
       const el = e.target as HTMLElement | null;
       const isInteractive = Boolean(
-        el?.closest("a, button, [role='button'], input, select, textarea")
+        el?.closest("a, button, [role='button'], input, select, textarea, article")
       );
       setHovering(isInteractive);
     };
